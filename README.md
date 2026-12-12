@@ -314,6 +314,18 @@ pouch.search({
 }
 ```
 
+### Prefer original tokens
+
+Set `preferExact: true` to rank documents containing all the original
+query tokens ahead of other matches. Each result gets an `exact` boolean.
+Both groups retain their score order, and pagination runs after ranking.
+The option leaves wildcard searches unchanged.
+
+This checks token keys in the existing index. It does not check word order
+or phrases. Because original tokens and stems share keys, a search for
+`object` can also mark `objective` as exact. A search for `objective` can
+distinguish it from `object`.
+
 ### Pagination
 
 You can use `limit` and `skip`, just like with the `allDocs()`/`query()` API:
