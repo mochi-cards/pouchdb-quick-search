@@ -5,7 +5,7 @@ var Pouch = require('pouchdb-memory');
 
 var uniq = function(a) {
   return Array.from(new Set(a));
-}
+};
 
 //
 // your plugin goes here
@@ -704,7 +704,7 @@ function tests(dbName, dbType) {
           }
         };
         return db.search(opts);
-      }).then(function (res) {
+      }).then(function () {
         var opts = {
           fields: ['text'],
           query: 'parlera',
